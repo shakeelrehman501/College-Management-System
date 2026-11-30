@@ -10,19 +10,26 @@ import "dotenv/config";
 
 const registerUser = asyncHandler(async (req, res) => {
   // 1. Get validated data from Zod
-  const { name, email, password } = req.validatedData;
+  const { name, email, password, confirmPassword } = req.validatedData;
 
-  // 2. Check existing user
+  // 2. Check password confirmation
+  if (password !== confirmPassword) {
+    throw new ApiError(400, "Password and confirm password do not match");
+  }
+
+  // 3. Check existing user
   const existingUser = await userModel.findOne({ email });
 
   if (existingUser) {
     throw new ApiError(409, "An account with this email already exists");
   }
-  // 3. Hash password
+
+  // 4. Hash password
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  // 4. Create new user
+  // 5. Create new user
   let user;
+
   try {
     user = await userModel.create({
       name,
@@ -35,13 +42,17 @@ const registerUser = asyncHandler(async (req, res) => {
     if (error.code === 11000) {
       throw new ApiError(409, "An account with this email already exists");
     }
+
     throw error;
   }
-  // 5. Generate access token
+
+  // 6. Generate access token
   const accessToken = generateAccessToken(user._id);
-  // 6. Set authentication cookie
+
+  // 7. Set authentication cookie
   setAuthCookie(res, accessToken);
-  // 7. Send welcome email
+
+  // 8. Send welcome email
   // Email failure should not affect successful registration
   try {
     await sentEmailByResender(email);
@@ -49,7 +60,7 @@ const registerUser = asyncHandler(async (req, res) => {
     console.error("Welcome email delivery failed:", error.message);
   }
 
-  // 8. Prepare safe user response
+  // 9. Prepare safe user response
   const safeUser = {
     _id: user._id,
     name: user.name,
@@ -59,16 +70,14 @@ const registerUser = asyncHandler(async (req, res) => {
     updatedAt: user.updatedAt,
   };
 
-  // 9. Return success response
-  return res
-    .status(201)
-    .json(
-      new ApiResponse(
-        201,
-        "Your account has been created successfully",
-        safeUser,
-      ),
-    );
+  // 10. Return success response
+  return res.status(201).json(
+    new ApiResponse(
+      201,
+      "Your account has been created successfully",
+      safeUser
+    )
+  );
 });
 
 const loginUser = asyncHandler(async (req, res) => {

@@ -4,19 +4,20 @@ const validateRequest = (schema) => {
 
     if (!result.success) {
       const errors = result.error.issues.map((issue) => ({
+        myEror:issue.message,
+        
         field: issue.path.join(".") || "body",
         message: issue.message,
       }));
 
       return res.status(400).json({
         success: false,
-        message: "Request validation failed",
+        message: errors[0].message,
         errors,
       });
     }
 
     req.validatedData = result.data;
-
     next();
   };
 };

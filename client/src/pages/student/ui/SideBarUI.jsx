@@ -1,73 +1,103 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, ChevronLeft, GraduationCap,  BookOpen, LogOut, CircleCheck, Settings, User, Calendar, } from "lucide-react";
+import { useState } from "react";
+import {
+  Menu,
+  ChevronLeft,
+  GraduationCap,
+  BookOpen,
+  LogOut,
+  Calendar,
+  User,
+} from "lucide-react";
+
 const NAV = [
-    { label: "Profile", icon: User },
-    { label: "Subjects", icon: BookOpen },
-    { label: "Attendance", icon: Calendar },
+  { label: "Profile", icon: User },
+  { label: "Subjects", icon: BookOpen },
+  { label: "Attendance", icon: Calendar },
 ];
-const ROUTE_BY_LABEL = {
-    Profile: "/student/dashboard",
-    Subjects: "/student/dashboard/subjects",
-    Attendance: "/student/dashboard/attendance",
-};
+
+const ItemButton = ({ icon: Icon, label }) => (
+  <button className="w-full flex items-center gap-3 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-200">
+    {Icon ? <Icon className="h-5 w-5 text-slate-500" /> : null}
+    <span>{label}</span>
+  </button>
+);
+
 export default function SidebarUI() {
-    const prefersReducedMotion = false;
-    // const user = ({ _id: "user-1", name: "Admin User", email: "admin@example.com", role: "admin", profile: { name: "Admin User" } });
-    const duration = prefersReducedMotion ? 0 : 0.22;
-    const asideVariants = {
-        hidden: { x: "-100%", opacity: 0.0 },
-        visible: { x: 0, opacity: 1.0, transition: { duration } },
-        exit: { x: "-100%", opacity: 0.0, transition: { duration: duration * 0.9 } },
-    };
-    const overlayVariants = {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { duration } },
-        exit: { opacity: 0, transition: { duration: duration * 0.8 } },
-    };
-    const ItemButton = ({ icon: Icon, label }) => (<button className="w-full flex items-center gap-3 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-200">
-      {Icon ? <Icon className="h-5 w-5 text-slate-500"/> : null}
-      <span>{label}</span>
-    </button>);
-    return (<>
-      {!true && (<button className="fixed top-7 left-8 z-50 grid h-11 w-11 place-items-center rounded-md bg-white shadow focus:outline-none focus:ring-2 focus:ring-blue-200" aria-label="Open sidebar" title="Open sidebar (Ctrl/Cmd + B)">
-          <Menu className="h-5 w-5 text-slate-700"/>
-        </button>)}
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
-      <AnimatePresence>
-        {true && (<motion.button key="overlay" className="fixed inset-0 lg:left-72 bg-black/30 z-40" initial="hidden" animate="visible" exit="exit" variants={overlayVariants} aria-hidden="true"/>)}
-      </AnimatePresence>
+  return (
+    <>
+      {/* Open button (sirf tab dikhta hai jab sidebar band ho) */}
+      {!isSidebarOpen && (
+        <button
+          onClick={() => setIsSidebarOpen(true)}
+          className="fixed top-7 left-8 z-50 grid h-11 w-11 place-items-center rounded-md bg-white shadow focus:outline-none focus:ring-2 focus:ring-blue-200"
+          aria-label="Open sidebar"
+        >
+          <Menu className="h-5 w-5 text-slate-700" />
+        </button>
+      )}
 
-      <AnimatePresence initial={false}>
-        {true && (<motion.aside key="aside" role="navigation" aria-label="Sidebar" className="fixed left-0 top-0 z-50 bg-white min-h-screen w-72 flex flex-col" initial="hidden" animate="visible" exit="exit" variants={asideVariants}>
+      {/* Overlay (fade in/out) */}
+      <button
+        onClick={() => setIsSidebarOpen(false)}
+        aria-hidden="true"
+        tabIndex={-1}
+        className={`fixed inset-0  bg-black/30 z-40 transition-opacity duration-300 ${
+          isSidebarOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
+      />
 
-            <div className="flex items-center gap-3 px-4 py-6 pt-10">
-              <div className="h-10 w-10 rounded-xl grid place-items-center text-white bg-gradient-to-br from-sky-500 to-sky-600">
-                <GraduationCap className="h-5 w-5"/>
-              </div>
-              <div className="mr-auto">
-                <p className="text-lg font-semibold leading-5">CMS</p>
-                <p className="text-xs text-slate-500 -mt-0.5">College Management</p>
-              </div>
-              <button className="p-2 rounded hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-200" aria-label="Close sidebar" title="Close (Esc)">
-                <ChevronLeft className="h-4 w-4"/>
-              </button>
+      {/* Sidebar (left se slide) */}
+      <aside
+        // role="navigation"
+        aria-label="Sidebar"
+        className={`fixed left-0 top-0 z-50 bg-white  min-h-screen w-72 flex flex-col transition-all duration-300 ease-in-out ${
+          isSidebarOpen
+            ? "translate-x-0 opacity-100 visible "
+            : "-translate-x-full opacity-0 invisible "
+        }`}
+      >
+        {/* Logo / Header */}
+        <div className="flex items-center gap-3 px-4 py-6 pt-10">
+          <div className="h-10 w-10 rounded-xl grid place-items-center text-white bg-linear-to-br from-sky-500 to-sky-600">
+            <GraduationCap className="h-5 w-5" />
+          </div>
+
+          <div className="mr-auto">
+            <p className="text-lg font-semibold leading-5">CMS</p>
+            <p className="text-xs text-slate-500 -mt-0.5">College Management</p>
+          </div>
+
+          {/* Close button */}
+          <button
+            onClick={() => setIsSidebarOpen(false)}
+            className="p-2 rounded hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-200"
+            aria-label="Close sidebar"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+        </div>
+
+        <hr className="text-gray-300 mx-2" />
+
+        {/* Navigation */}
+        <nav className="mt-1 px-2 pb-4 overflow-y-auto pt-2">
+          {NAV.map((item) => (
+            <div key={item.label} className="mb-1">
+              <ItemButton icon={item.icon} label={item.label} />
             </div>
-            <hr className="text-gray-300 mx-2"/>
+          ))}
+        </nav>
 
-            <nav className="mt-1 px-2 pb-4 overflow-y-auto pt-2">
-              {NAV.map((item) => (<motion.div key={item.label} className="mb-1" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0, transition: { duration: prefersReducedMotion ? 0 : 0.18 } }}>
-                  <ItemButton icon={item.icon} label={item.label}/>
-                </motion.div>))}
-            </nav>
-
-            {/* Logout */}
-            <div className="mt-auto pb-7 px-3 ">
-              <button className="w-full flex items-center gap-3 px-3 py-3 text-sm text-red-600 rounded-lg hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200">
-                <LogOut className="h-5 w-5"/>
-                <span>Logout</span>
-              </button>
-            </div>
-          </motion.aside>)}
-      </AnimatePresence>
-    </>);
+        {/* Logout */}
+        <div className="mt-auto pb-7 px-3">
+          <button className="w-full flex items-center gap-3 px-3 py-3 text-sm text-red-600 rounded-lg hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200">
+            <LogOut className="h-5 w-5" />
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+    </>
+  );
 }

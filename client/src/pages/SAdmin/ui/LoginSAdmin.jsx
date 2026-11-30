@@ -1,5 +1,8 @@
 
+// import Login from '@/auth/Login';
+// import Login from './auth/Login';
 import Login from '../../auth/Login';
+
 const LoginSAdmin = () => {
     return (<div><Login /></div>);
 };

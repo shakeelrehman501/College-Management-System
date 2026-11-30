@@ -1,6 +1,6 @@
 
-import { assets } from '../../assets/assets';
-import Spinner from '../../components/Spinner';
+import { assets } from '@/assets/assets';
+import Spinner from '@/components/Spinner';
 const ResetPassword = () => {
     const email = '';
     const newPassword = '';

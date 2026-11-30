@@ -1,8 +1,8 @@
 
 import { assets } from "../assets/assets";
 import Navbar from "./Navbar";
-import AdminDashboard from "../pages/admin/AdminDashboard";
-import TeacherDashboard from "../pages/teacher/TeacherDashboard";
+// import AdminDashboard from "../pages/admin/AdminDashboard";
+// import TeacherDashboard from "../pages/teacher/TeacherDashboard";
 import StudentDashboard from "../pages/student/StudentDashboard";
 
 const DashboardLoader = () => {
@@ -36,8 +36,9 @@ const DashboardLoader = () => {
 
             {/* Dashboard UI */}
             <div className="w-full">
-                <AdminDashboard />
-                <TeacherDashboard />
+              
+                {/* <AdminDashboard /> */}
+                {/* <TeacherDashboard /> */}
                 <StudentDashboard />
             </div>
 

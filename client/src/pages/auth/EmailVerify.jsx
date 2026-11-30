@@ -1,5 +1,5 @@
 
-import Spinner from '../../components/Spinner';
+import Spinner from '@/components/Spinner';
 const OTP_LENGTH = 6;
 export default function EmailVerify() {
     const user = ({ _id: "user-1", name: "Admin User", email: "admin@example.com", role: "admin", profile: { name: "Admin User" } }),  loading = false;

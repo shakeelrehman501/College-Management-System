@@ -1,5 +1,5 @@
 import { Bell, Search } from "lucide-react";
-import SidebarUI from "../../components/SidebarUI";
+import SidebarUI from "@/components/SidebarUI";
 import Dashboard from "./ui/Dashboard";
 export default function AdminDashboard() {
     return (<div className="min-h-screen bg-slate-50 flex">
@@ -45,8 +45,8 @@ export default function AdminDashboard() {
       </div>
     </div>);
 }
-// import DashboardLoader from "../../components/DefaultText";
-// import Navbar from "../../components/Navbar"
+// import DashboardLoader from "@/components/DefaultText";
+// import Navbar from "@/components/Navbar"
 // import { useNavigate } from "react-router-dom"
 // import { Users, UserPlus, BookOpen, Layers, ClipboardList, UserCog } from "lucide-react";
 // import PendingApprovals from "./Approvals";

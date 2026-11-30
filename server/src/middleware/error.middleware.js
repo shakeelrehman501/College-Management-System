@@ -1,4 +1,4 @@
-// import ApiError from "../utils/ApiError.js";
+// import ApiError from ".@/utils/ApiError.js";
 import ApiError from "#app/utils/ApiError.js";
 
 const globalErrorHandler = (error, req, res, next) => {

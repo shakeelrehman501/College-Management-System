@@ -1,7 +1,9 @@
-import { assets } from '../../assets/assets';
-// import Spinner from '../../components/Spinner';
+import { assets } from '@/assets/assets';
+// import Spinner from '@/components/Spinner';
 // const Login = ({ role }) => {
 const Login = () => {
+  
+  
     // const user = ({ _id: "user-1", name: "Admin User", email: "admin@example.com", role: "admin", profile: { name: "Admin User" } }), loading = false;
     const state = 'Login';
     const name = '';
