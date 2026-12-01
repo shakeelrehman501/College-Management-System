@@ -28,7 +28,7 @@ export async function readBody<T>(request: Request, schema: ZodType<T>) {
 
 class ValidationError extends HttpError {
   constructor(readonly errors: { field: string; message: string }[]) {
-    super(400, "Request validation failed");
+    super(400, errors[0]?.message ?? "Request validation failed");
   }
 }
 

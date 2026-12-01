@@ -39,8 +39,13 @@ const registerUserSchema = z
         /[^A-Za-z0-9]/,
         "Password must contain at least one special character",
       ),
+    confirmPassword: z.string().min(1, "Confirm password is required"),
   })
-  .strict();
+  .strict()
+  .refine(({ password, confirmPassword }) => password === confirmPassword, {
+    message: "Password and confirm password do not match",
+    path: ["confirmPassword"],
+  });
 
 const loginUserSchema = z
   .object({

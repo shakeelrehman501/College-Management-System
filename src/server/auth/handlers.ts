@@ -8,15 +8,15 @@ import { clearSession, requireUser, setSession, signingKey } from "./session";
 import { loginUserSchema, registerUserSchema } from "./validation";
 
 export const register = endpoint(async (request) => {
-  const input = await readBody(request, registerUserSchema);
+  const { name: fullName, email: address, password: plainPassword } = await readBody(request, registerUserSchema);
   signingKey();
   await connectToDatabase();
   await User.init();
   const duplicate = new HttpError(409, "An account with this email already exists");
-  if (await User.exists({ email: input.email })) throw duplicate;
+  if (await User.exists({ email: address })) throw duplicate;
 
-  const password = await bcrypt.hash(input.password, 10);
-  const user = await User.create({ ...input, password, role: "student" }).catch((error: unknown) => {
+  const password = await bcrypt.hash(plainPassword, 10);
+  const user = await User.create({ name: fullName, email: address, password, role: "student" }).catch((error: unknown) => {
     if (error && typeof error === "object" && "code" in error && error.code === 11000) {
       throw duplicate;
     }

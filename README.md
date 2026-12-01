@@ -12,7 +12,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Set `ACCESS_TOKEN_SECRET_KEY` in `.env.local` to a locally generated secret before logging in. If you already have the old server configuration, reuse its `MONGO_URI` and access-token signing key. The default database is `CMS`, and the app continues to use its existing `users` collection. Only the student portal offers public registration. The other portals require existing accounts with the corresponding roles and approval flags.
+Set `ACCESS_TOKEN_SECRET_KEY` in `.env.local` to a locally generated secret before logging in. If you already have the old server configuration, reuse its `MONGO_URI` and access-token signing key. The default database is `CMS`, and the app continues to use its existing `users` collection. Public student registration is available at `/register` and requires matching `password` and `confirmPassword` fields. The other portals require existing accounts with the corresponding roles and approval flags.
 
 For live verification and password reset emails, set `RESEND_API_KEY` and `EMAIL_FROM` with a sender authorized in Resend. An application can start and support local login and registration without email credentials. Production cookies are Secure by default and expect HTTPS.
 
