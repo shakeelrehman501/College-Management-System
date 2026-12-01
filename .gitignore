@@ -1,3 +1,13 @@
-/server/.env
-/server/node_modules
-/client/node-modules
+/node_modules/
+/.next/
+/out/
+/coverage/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+
+# Generated files from earlier Vite and Express checkouts.
+/client/dist/
+/client/node_modules/
+/server/node_modules/
